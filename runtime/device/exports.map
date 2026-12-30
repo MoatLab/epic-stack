@@ -1,0 +1,7 @@
+/* Copyright Epic authors. All Rights Reserved. */
+/* SPDX-License-Identifier: MIT */
+
+{
+  global: epic_*; _mlir_ciface_epic_*;
+  local: *;
+};

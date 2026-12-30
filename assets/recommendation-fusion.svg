@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1108" height="197" viewBox="0 0 1108 197" role="img" aria-labelledby="title desc">
+  <title id="title">Scoring and packing on the same 32-channel SSD</title>
+  <desc id="desc">Payload per 100 candidates. At 50% the NFPs write 200 B of dense scores, then ARM packs the matches. At 10% the NFPs pack ten scores and their row IDs into 60 B on average. ARM merges the channel lists. Bars compare the selected and alternative payloads, excluding overhead.</desc>
+  <style>
+    text { font-family: Calibri, Carlito, Lato, Arial, sans-serif; font-size: 22px; text-anchor: middle }
+    .paper { fill: #ffffff }
+    .ink, text { fill: #131820 }
+    .bold { font-weight: 700 }
+    .small { font-size: 20px }
+    .unit { stroke: #172c51; stroke-width: 2 }
+    .arm { fill: #dae6f8 }
+    .nfp { fill: #fff2cc }
+    .flow { stroke: #131820; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .rule { stroke: #515965; stroke-width: 1.5; stroke-dasharray: 7 5 }
+    .cell { stroke: #172c51; stroke-width: 1.4 }
+    .values { fill: #e0ebf8 }
+    .row { fill: #d1e8da }
+    .accent { fill: #c51616; font-weight: bold }
+    .hatch { stroke: #4472c4; stroke-width: 1.8 }
+    .alt { stroke: #606872; fill: #f2f2f2; stroke-width: 1.3 }
+    .bytes text { text-anchor: start; font-size: 20px }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0d1117 }
+      .ink, text { fill: #edf3fa }
+      .unit { stroke: #b1c3da }
+      .arm { fill: #1a3658 }
+      .nfp { fill: #4b3a16 }
+      .flow { stroke: #edf3fa }
+      .rule { stroke: #98a5b6 }
+      .cell { stroke: #b1c3da }
+      .values { fill: #1b3959 }
+      .row { fill: #214638 }
+      .accent { fill: #ff9791 }
+      .hatch { stroke: #75a7ed }
+      .alt { stroke: #8c97a5; fill: #29313a }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="9" refX="10" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="ink" d="M0 0L10 4.5L0 9Z"/>
+    </marker>
+    <pattern id="chosen" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect class="arm" width="7" height="7"/>
+      <path class="hatch" d="M-1 1L1 -1M0 7L7 0M6 8L8 6"/>
+    </pattern>
+    <g id="workers" class="nfp unit">
+      <rect x="8" y="-8" width="145" height="36"/>
+      <rect x="4" y="-4" width="145" height="36"/>
+      <rect width="145" height="36"/>
+    </g>
+    <g id="pipeline">
+      <use xlink:href="#workers" x="116" y="24"/>
+      <path class="flow" d="M270 41H312"/>
+      <path class="flow" d="M543 41H582"/>
+      <rect class="arm unit" x="583" y="22" width="139" height="36"/>
+    </g>
+  </defs>
+  <rect class="paper" width="1108" height="197"/>
+  <text class="bold" style="font-size:19px" x="56" y="24">Match rate</text>
+  <text class="bold" x="191" y="24">32 NFPs</text>
+  <text class="bold" x="427" y="24">Shared memory</text>
+  <text class="bold" x="652" y="24">ARM</text>
+  <text class="bold" x="920" y="24">Payload per 100 candidates</text>
+  <path d="M6 34H1102" class="unit"/>
+  <path class="rule" d="M6 114H1102"/>
+  <path class="rule" d="M735 5V192"/>
+  <g transform="translate(0 34)">
+    <use xlink:href="#pipeline"/>
+    <text class="bold" x="56" y="48">50%</text>
+    <text x="188" y="49">Score</text>
+    <text class="small" x="427" y="24">Dense scores</text>
+    <rect class="cell values" x="313" y="29" width="229" height="30"/>
+    <path class="cell" d="M370 29V59M427 29V59M484 29V59"/>
+    <text class="small" x="341" y="51">s₀</text>
+    <text class="small" x="398" y="51">s₁</text>
+    <text class="small" x="456" y="51">···</text>
+    <text class="small" x="513" y="51">s₉₉</text>
+    <text class="accent" x="652" y="48">Pack</text>
+    <g class="bytes">
+      <text class="bold" x="748" y="31">Dense</text>
+      <rect class="cell" fill="url(#chosen)" x="829" y="12" width="140" height="22"/>
+      <text class="bold" x="978" y="31">200 B</text>
+      <text x="748" y="65">Packed</text>
+      <rect class="alt" x="829" y="46" width="210" height="22"/>
+      <text x="1048" y="65">300 B</text>
+    </g>
+  </g>
+  <g transform="translate(0 115)">
+    <use xlink:href="#pipeline"/>
+    <text class="bold" x="56" y="48">10%</text>
+    <text x="188" y="49">Score + <tspan class="accent">Pack</tspan></text>
+    <text class="small" x="427" y="24">Per-channel lists</text>
+    <rect class="cell values" x="313" y="29" width="76" height="30"/>
+    <rect class="cell row" x="389" y="29" width="153" height="30"/>
+    <text class="small" x="351" y="51">Score</text>
+    <text class="small" x="465" y="51">Row ID</text>
+    <text x="652" y="48">Merge lists</text>
+    <g class="bytes">
+      <text x="748" y="31">Dense</text>
+      <rect class="alt" x="829" y="12" width="140" height="22"/>
+      <text x="978" y="31">200 B</text>
+      <text class="bold" x="748" y="65">Packed</text>
+      <rect class="cell" fill="url(#chosen)" x="829" y="46" width="42" height="22"/>
+      <text class="bold" x="880" y="65">60 B</text>
+    </g>
+  </g>
+</svg>

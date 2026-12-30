@@ -1,0 +1,6 @@
+{
+  "bindings": {},
+  "cond_probs": {
+    "mse < threshold": 0.5
+  }
+}

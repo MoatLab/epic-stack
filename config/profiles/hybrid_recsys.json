@@ -1,0 +1,9 @@
+{
+  "bindings": {
+    "num_candidates": 1048576,
+    "num_rules": 4
+  },
+  "selection_rates": {
+    "num_candidates": 0.5
+  }
+}

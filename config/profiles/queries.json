@@ -1,0 +1,17 @@
+{
+  "bindings": {
+    "batch": 64,
+    "n_nodes": 65536,
+    "n_rows": 1048576,
+    "bag": 32,
+    "lookups": 2048,
+    "cache_bytes": 16777216,
+    "n_values": 1048576,
+    "range_size": 64,
+    "levels": 3
+  },
+  "selection_rates": {
+    "bag": 0.1,
+    "lookups": 0.1
+  }
+}

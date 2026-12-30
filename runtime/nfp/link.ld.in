@@ -1,0 +1,18 @@
+/* Copyright Epic authors. All Rights Reserved. */
+/* SPDX-License-Identifier: MIT */
+
+/* The stack uses all remaining local memory after code and data. */
+ENTRY(_start)
+MEMORY {
+  nfp_local (rwx) : ORIGIN = @NFP_LOCAL_BASE@, LENGTH = @NFP_LOCAL_BYTES@
+}
+SECTIONS {
+  .text : { *(.text.start) *(.text*) } > nfp_local
+  .rodata : { *(.rodata*) *(.srodata*) } > nfp_local
+  .data : { *(.data*) *(.got*) *(.sdata*) } > nfp_local
+  .bss : { *(.bss*) *(.sbss*) *(COMMON) } > nfp_local
+  _image_end = .;
+  _local_start = ORIGIN(nfp_local);
+  _stack_top = ORIGIN(nfp_local) + LENGTH(nfp_local);
+  ASSERT(_image_end + 16K <= _stack_top, "nfp_local holds no room for the stack")
+}

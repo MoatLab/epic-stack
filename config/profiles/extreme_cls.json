@@ -1,0 +1,9 @@
+{
+  "bindings": {
+    "batch_size": 128,
+    "num_classes": 1048576
+  },
+  "selection_rates": {
+    "num_classes": 0.5
+  }
+}

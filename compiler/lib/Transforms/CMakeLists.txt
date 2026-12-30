@@ -1,0 +1,93 @@
+# Copyright Epic authors. All Rights Reserved.
+# SPDX-License-Identifier: MIT
+
+add_mlir_library(MLIREpicTransforms
+  Pipelines.cpp
+  Normalize/NormalizeWorkflow.cpp
+  Normalize/VerifyWorkflow.cpp
+  Streams/FuseCompactInputs.cpp
+  Streams/GroupStreams.cpp
+  Streams/PlaceTransfers.cpp
+  Streams/PrepareStreams.cpp
+  Streams/SelectAccess.cpp
+  Streams/SizeStreams.cpp
+  Streams/StreamBuilder.cpp
+  Search/OperatorFusion.cpp
+  Search/PlacementSpace.cpp
+  Search/PlanEvaluator.cpp
+  Search/SearchPlans.cpp
+  Search/PlanSpace.cpp
+  Lower/TaskConstruction.cpp
+  Lower/TaskGrouping.cpp
+  Lower/InsertMutex.cpp
+  Lower/Bufferize.cpp
+  Lower/BufferPromotion.cpp
+  Lower/LowerStreams.cpp
+  Lower/LowerFlashAccess.cpp
+  Lower/KernelDispatch.cpp
+  Lower/ReadPipeline.cpp
+  Lower/PlanStorage.cpp
+  Lower/CheckMemoryCapacity.cpp
+  Cost/DumpExecutionGraph.cpp
+  Cost/ExtractExecutionGraph.cpp
+  Cost/ExecutionCost.cpp
+  Cost/ListSchedule.cpp
+  LLVM/CheckLlvmBodies.cpp
+  LLVM/ExpandComputeOps.cpp
+  LLVM/ExpandPipelinedLoops.cpp
+  LLVM/LowerToLlvm.cpp
+  LLVM/PrepareReductions.cpp
+  LLVM/WidenBooleanBuffers.cpp
+  Emit/EmitProgram.cpp
+  Emit/HostHandler.cpp
+  Emit/Onnx.cpp
+
+  ADDITIONAL_HEADER_DIRS
+  ${PROJECT_SOURCE_DIR}/include/Epic
+
+  DEPENDS
+  EpicOnnxProto
+  EpicTransformsPassIncGen
+
+  LINK_COMPONENTS
+  TargetParser
+
+  LINK_LIBS PUBLIC
+  EpicOnnxProto
+  MLIREpicAnalysis
+  MLIREpicDialect
+  MLIRIR
+  MLIRPass
+  MLIRSupport
+  MLIRAnalysis
+  MLIRAffineDialect
+  MLIRAffineTransforms
+  MLIRArithDialect
+  MLIRArithTransforms
+  MLIRArithUtils
+  MLIRBufferizationDialect
+  MLIRBufferizationTransforms
+  MLIRControlFlowDialect
+  MLIRDestinationStyleOpInterface
+  MLIRDialectUtils
+  MLIRFuncDialect
+  MLIRFunctionInterfaces
+  MLIRLLVMCommonConversion
+  MLIRLinalgDialect
+  MLIRLinalgTransforms
+  MLIRLinalgUtils
+  MLIRLoopLikeInterface
+  MLIRMemRefDialect
+  MLIRMemRefTransforms
+  MLIRMemRefUtils
+  MLIRRewrite
+  MLIRSCFDialect
+  MLIRSideEffectInterfaces
+  MLIRTensorDialect
+  MLIRTensorTransforms
+  MLIRTransformUtils
+  MLIRTransforms
+  MLIRValueBoundsOpInterface
+  MLIRVectorDialect
+  MLIRViewLikeInterface
+)

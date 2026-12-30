@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1108" height="208" viewBox="0 0 1108 208" role="img" aria-labelledby="title desc">
+  <title id="title">Eight-head attention on eight and 32 flash channels</title>
+  <desc id="desc">On eight channels, key and value blocks stream through shared memory to the NPU. On 32 channels the NFPs read local pages for both matrix products. Softmax runs on ARM in both cases.</desc>
+  <style>
+    text { font-family: Calibri, Carlito, Lato, Arial, sans-serif; font-size: 22px; text-anchor: middle }
+    .paper { fill: #ffffff }
+    .ink, text { fill: #131820 }
+    .bold { font-weight: 700 }
+    .small { font-size: 20px }
+    .processor { font-size: 19px }
+    .note { fill: #c51616; font-style: italic }
+    .unit { stroke: #172c51; stroke-width: 2 }
+    .arm { fill: #dae6f8 }
+    .nfp { fill: #fff2cc }
+    .flow { stroke: #131820; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .rule { stroke: #515965; stroke-width: 1.5; stroke-dasharray: 7 5 }
+    .npu { fill: #d0e9dc }
+    .channel { fill: #e8ebef; stroke: #172c51; stroke-width: 1.5 }
+    .grid { stroke: #172c51 }
+    .chip { fill: #ffda70; stroke: #172c51; stroke-width: 1.2 }
+    .transfer { fill: #c1d7f9; stroke: #172c51; stroke-width: 1.5 }
+    .var { font-size: 18px; font-style: italic }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0d1117 }
+      .ink, text { fill: #edf3fa }
+      .note { fill: #ff9791 }
+      .unit { stroke: #b1c3da }
+      .arm { fill: #1a3658 }
+      .nfp { fill: #4b3a16 }
+      .flow { stroke: #edf3fa }
+      .rule { stroke: #98a5b6 }
+      .npu { fill: #214638 }
+      .channel { fill: #303c4d; stroke: #b1c3da }
+      .grid { stroke: #b1c3da }
+      .chip { fill: #f9d275; stroke: #b1c3da }
+      .transfer { fill: #6799dd; stroke: #b1c3da }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="9" refX="10" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="ink" d="M0 0L10 4.5L0 9Z"/>
+    </marker>
+    <g id="bank">
+      <rect class="channel" width="128" height="18"/>
+      <path class="grid" fill="none" stroke-width="1.2" d="M16 0V18M32 0V18M48 0V18M64 0V18M80 0V18M96 0V18M112 0V18"/>
+    </g>
+    <path id="chips" class="chip" d="M3 9H13V15H3ZM19 9H29V15H19ZM35 9H45V15H35ZM51 9H61V15H51ZM67 9H77V15H67ZM83 9H93V15H83ZM99 9H109V15H99ZM115 9H125V15H115Z"/>
+    <g id="local">
+      <use xlink:href="#bank"/>
+      <use xlink:href="#chips"/>
+    </g>
+    <g id="channels">
+      <use xlink:href="#local"/>
+      <use xlink:href="#local" y="19"/>
+      <use xlink:href="#local" y="38"/>
+      <use xlink:href="#local" y="57"/>
+    </g>
+    <g id="softmax">
+      <rect class="arm unit" x="554" y="-15" width="112" height="30"/>
+      <text class="processor" x="610" y="6">ARM</text>
+      <text class="var" x="497" y="-8">logits</text>
+      <text class="var" x="724" y="-8">weights</text>
+    </g>
+    <path id="transfer" class="transfer" d="M0 -4H74V-10L90 0L74 10V4H0Z"/>
+    <g id="npu">
+      <rect class="unit npu" x="-46" y="-15" width="92" height="30"/>
+      <text class="processor" y="6">NPU</text>
+    </g>
+    <g id="workers">
+      <rect class="unit nfp" width="106" height="30" x="-49" y="-19"/>
+      <rect class="unit nfp" width="106" height="30" x="-53" y="-15"/>
+      <rect class="unit nfp" width="106" height="30" x="-57" y="-11"/>
+      <text class="processor" x="-4" y="10">32 NFPs</text>
+    </g>
+  </defs>
+  <rect class="paper" width="1108" height="208"/>
+  <text class="bold small" x="56" y="24">Channels</text>
+  <text class="bold" x="185" y="24">Keys</text>
+  <text class="bold" x="389" y="24">Q × Kᵀ</text>
+  <text class="bold" x="610" y="24">Softmax</text>
+  <text class="bold" x="832" y="24">W × V</text>
+  <text class="bold" x="1036" y="24">Values</text>
+  <path d="M5 34H1103" class="unit"/>
+  <path class="rule" d="M5 108H1103"/>
+  <g transform="translate(0 71)">
+    <text class="bold" x="55" y="7">8</text>
+    <use xlink:href="#bank" x="121" y="-9"/>
+    <use xlink:href="#bank" x="972" y="-9"/>
+    <use xlink:href="#transfer" transform="translate(251 0)"/>
+    <use xlink:href="#transfer" transform="translate(970 0) scale(-1 1)"/>
+    <text class="var" x="291" y="-13">via SLM</text>
+    <text class="var" x="930" y="-13">via SLM</text>
+    <use xlink:href="#npu" x="389"/>
+    <use xlink:href="#npu" x="832"/>
+    <path class="flow" d="M436 0H553"/>
+    <path class="flow" d="M667 0H785"/>
+    <use xlink:href="#softmax"/>
+  </g>
+  <g transform="translate(0 158)">
+    <text class="bold" x="55" y="7">32</text>
+    <use xlink:href="#channels" x="121" y="-37"/>
+    <use xlink:href="#channels" x="972" y="-37"/>
+    <path class="flow" d="M250 0H331"/>
+    <path class="flow" d="M971 0H890"/>
+    <text class="small note" x="290" y="-10">local</text>
+    <text class="small note" x="930" y="-10">local</text>
+    <use xlink:href="#workers" x="389"/>
+    <use xlink:href="#workers" x="832"/>
+    <path class="flow" d="M447 0H553"/>
+    <path class="flow" d="M667 0H774"/>
+    <use xlink:href="#softmax"/>
+  </g>
+</svg>

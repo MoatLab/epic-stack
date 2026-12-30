@@ -1,0 +1,70 @@
+{
+  "name": "arm-only",
+  "source": "docs/machine.md#reference-models",
+  "flash_paths": [
+    { "name": "ftl", "kind": "ftl", "queue_depth": 64, "read_overhead": 0.2e-6 },
+    { "name": "direct", "kind": "direct", "num_buffers": 2 }
+  ],
+  "compute_units": [
+    {
+      "name": "npu",
+      "kind": "npu",
+      "control": false,
+      "backend": "onnx",
+      "kernel": { "copies_buffers": false },
+      "num_cores": 0,
+      "throughput": 8.2e12,
+      "vector_throughput": 1.28e11,
+      "systolic_array": { "edge": 32, "count": 4 },
+      "element_types": ["i8", "i16", "i32", "f16", "f32"],
+      "flash_path": "ftl",
+      "launch_overhead": 0.5e-6,
+      "local": {
+        "capacity": 8388608,
+        "bw": 5.12e11,
+        "dma_overhead": 0.3e-6
+      }
+    },
+    {
+      "name": "nfp",
+      "kind": "nfp",
+      "control": false,
+      "kernel": { "copies_buffers": true },
+      "num_cores": 0,
+      "throughput": 1e10,
+      "element_types": ["i1", "i8", "i16", "i32", "i64", "f16", "f32"],
+      "flash_path": "direct",
+      "launch_overhead": 0.2e-6,
+      "local": {
+        "capacity": 262144,
+        "bw": 5.12e10,
+        "dma_overhead": 0.3e-6
+      }
+    },
+    {
+      "name": "arm",
+      "kind": "arm",
+      "control": true,
+      "backend": "llvm",
+      "kernel": { "copies_buffers": true },
+      "num_cores": 8,
+      "throughput": 1.8e9,
+      "element_types": ["i1", "i8", "i16", "i32", "i64", "f16", "f32", "f64"],
+      "flash_path": "ftl",
+      "launch_overhead": 0.2e-6
+    }
+  ],
+  "memory": {
+    "slm_bw": 25.6e9,
+    "slm_capacity": 2147483648,
+    "pcie_bw": 5e9
+  },
+  "flash": {
+    "channels": 8,
+    "chips_per_channel": 8,
+    "bw_per_channel": 2400e6,
+    "page_bytes": 4096,
+    "read_latency": 20e-6,
+    "command_overhead": 0.5e-6
+  }
+}

@@ -1,0 +1,92 @@
+// Copyright Epic authors. All Rights Reserved.
+// SPDX-License-Identifier: MIT
+
+#ifdef EPIC_RT_UNIT
+EPIC_RT_UNIT(ARM, arm, 0)
+EPIC_RT_UNIT(NPU, npu, 1)
+EPIC_RT_UNIT(NFP, nfp, 2)
+#undef EPIC_RT_UNIT
+#endif
+
+#if defined(EPIC_RT_ENTRY) || defined(EPIC_RT_WORKER_ENTRY)
+#ifndef EPIC_RT_ENTRY
+#define EPIC_RT_ENTRY(RESULT, symbol, ...)
+#endif
+#ifndef EPIC_RT_WORKER_ENTRY
+#define EPIC_RT_WORKER_ENTRY EPIC_RT_ENTRY
+#endif
+
+EPIC_RT_ENTRY(BUFFER, epic_frame, EPIC_RT_INDEX(instance))
+EPIC_RT_ENTRY(BUFFER, epic_global_create, EPIC_RT_INDEX(instance),
+              EPIC_RT_I32(position), EPIC_RT_INDEX(bytes))
+// Opening an SLM argument waits for its producer and propagates failure.
+EPIC_RT_ENTRY(BUFFER, epic_global_open, EPIC_RT_INDEX(instance),
+              EPIC_RT_I32(position))
+EPIC_RT_ENTRY(BUFFER, epic_call_data, EPIC_RT_INDEX(instance))
+EPIC_RT_ENTRY(VOID, epic_lock, EPIC_RT_INDEX(instance),
+              EPIC_RT_POSITIONS_IN(positions), EPIC_RT_I32(count))
+EPIC_RT_ENTRY(VOID, epic_unlock, EPIC_RT_INDEX(instance),
+              EPIC_RT_POSITIONS_IN(positions), EPIC_RT_I32(count))
+
+// Wait on an opaque token in the issuing task or kernel with the matching API.
+EPIC_RT_ENTRY(INDEX, epic_flash_read_pages, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(source_address), EPIC_RT_INDEX(offset),
+              EPIC_RT_INDEX(bytes), EPIC_RT_INDEX(destination_address), EPIC_RT_INDEX(capacity))
+EPIC_RT_ENTRY(BUFFER, epic_flash_wait_page, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(token))
+EPIC_RT_ENTRY(VOID, epic_flash_wait, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(token))
+
+// Entry i translates logical page first_page + lpn[i], or first_page + i when
+// `lpn` is null.
+EPIC_RT_ENTRY(VOID, epic_ppn_translate, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(source_address), EPIC_RT_INDEX(first_page),
+              EPIC_RT_LPN_IN(lpn), EPIC_RT_INDEX(count),
+              EPIC_RT_PPA_OUT(phys))
+// `starts` holds num_workers + 1 entries; worker w reads the pages group[starts[w]]
+// up to group[starts[w + 1]], whose addresses group_phys holds in the same order.
+EPIC_RT_ENTRY(VOID, epic_ppn_partition, EPIC_RT_INDEX(instance),
+              EPIC_RT_PPA_IN(phys), EPIC_RT_INDEX(pages), EPIC_RT_INDEX(num_workers),
+              EPIC_RT_ORDINAL_OUT(group), EPIC_RT_PPA_OUT(group_phys),
+              EPIC_RT_ORDINAL_OUT(starts))
+
+// start and bytes index the concatenation of the pages in phys.
+EPIC_RT_WORKER_ENTRY(VOID, epic_ppn_sense, EPIC_RT_INDEX(instance),
+                   EPIC_RT_PPA_IN(phys), EPIC_RT_INDEX(entries),
+                   EPIC_RT_INDEX(start), EPIC_RT_INDEX(bytes))
+EPIC_RT_WORKER_ENTRY(INDEX, epic_ppn_read, EPIC_RT_INDEX(instance),
+                   EPIC_RT_PPA_IN(phys), EPIC_RT_INDEX(entries),
+                   EPIC_RT_INDEX(start), EPIC_RT_INDEX(bytes),
+                   EPIC_RT_INDEX(destination))
+EPIC_RT_WORKER_ENTRY(VOID, epic_ppn_wait, EPIC_RT_INDEX(instance),
+                   EPIC_RT_INDEX(token))
+
+EPIC_RT_ENTRY(BUFFER, epic_alloc, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(bytes), EPIC_RT_INDEX(alignment),
+              EPIC_RT_I32(space))
+EPIC_RT_ENTRY(VOID, epic_release, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(address))
+
+EPIC_RT_ENTRY(INDEX, epic_dispatch_kernel, EPIC_RT_INDEX(instance),
+              EPIC_RT_I32(unit_id), EPIC_RT_I32(kernel_index),
+              EPIC_RT_ADDRESS(args), EPIC_RT_INDEX(args_bytes),
+              EPIC_RT_INDEX(num_workers))
+EPIC_RT_ENTRY(VOID, epic_await_kernel, EPIC_RT_INDEX(instance),
+              EPIC_RT_INDEX(handle))
+
+EPIC_RT_WORKER_ENTRY(INDEX, epic_dma_start, EPIC_RT_INDEX(instance),
+                   EPIC_RT_I32(unit_id), EPIC_RT_I32(direction), EPIC_RT_INDEX(source_address),
+                   EPIC_RT_INDEX(destination_address), EPIC_RT_INDEX(bytes))
+EPIC_RT_WORKER_ENTRY(VOID, epic_dma_wait, EPIC_RT_INDEX(instance),
+                   EPIC_RT_INDEX(token))
+
+EPIC_RT_ENTRY(VOID, epic_assert_fail, EPIC_RT_INDEX(instance),
+              EPIC_RT_ADDRESS(condition), EPIC_RT_INDEX(value))
+
+EPIC_RT_ENTRY(VOID, epic_spawn, EPIC_RT_INDEX(instance), EPIC_RT_I32(node),
+              EPIC_RT_NODE(fn))
+EPIC_RT_ENTRY(VOID, epic_join, EPIC_RT_INDEX(instance), EPIC_RT_I32(node))
+
+#undef EPIC_RT_ENTRY
+#undef EPIC_RT_WORKER_ENTRY
+#endif

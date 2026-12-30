@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1048 420" role="img" aria-labelledby="title">
+  <title id="title">Epic</title>
+  <g fill="#38281F">
+    <!-- E: tapered inscription strokes -->
+    <path d="M15 16 H324 L306 37 L101 87 V217 L306 267 L335 301 H15 L35 263 V54 Z"/>
+    <!-- p: faceted bowl and descending wedge -->
+    <path fill-rule="evenodd" d="M354 91 H535 L607 153 V170 L539 249 L436 267 V308 L374 380 V131 Z
+      M436 136 L506 124 L543 156 V166 L511 203 L436 216 Z"/>
+    <!-- i: flared stem -->
+    <path d="M620 96 H718 L697 138 V243 L726 301 H612 L641 243 V138 Z"/>
+    <!-- c: open, faceted bowl -->
+    <path d="M832 89 H1011 L972 134 H864 L814 192 L864 250 H972 L1016 301 H832 L752 208 V182 Z"/>
+  </g>
+  <g fill="#C45F35">
+    <!-- E: detached cuneiform wedge -->
+    <path d="M113 108 L294 146 L113 196 Z"/>
+    <!-- i: diamond-shaped dot -->
+    <path d="M669 7 L714 44 L669 79 L624 44 Z"/>
+  </g>
+</svg>

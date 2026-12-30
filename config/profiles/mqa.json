@@ -1,0 +1,6 @@
+{
+  "bindings": {
+    "num_heads": 8,
+    "seq_len": 65536
+  }
+}

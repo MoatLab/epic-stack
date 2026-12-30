@@ -1,0 +1,12 @@
+{
+  "bindings": {
+    "t_rows": 16777216,
+    "d_rows": 1048576,
+    "probe_rows": 8388608,
+    "build_rows": 524288
+  },
+  "selection_rates": {
+    "t_rows": 0.5,
+    "d_rows": 0.5
+  }
+}

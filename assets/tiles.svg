@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="158" viewBox="0 0 1000 158" role="img" aria-labelledby="tiles-title tiles-desc">
+  <title id="tiles-title">Logical tiles and physical iterations</title>
+  <desc id="tiles-desc">Thirty rows yield eight logical tiles, four chunks and two contiguous worker ranges. The last tile contains two rows.</desc>
+  <style>
+    text { font-family: Calibri, Carlito, Lato, Arial, sans-serif; font-size: 21px; text-anchor: middle; fill: #121a24 }
+    .b { font-weight: 700 }
+    .s { font-size: 19px }
+    .note { fill: #bb201e; font-style: italic }
+    .right { text-anchor: end }
+    .box { stroke: #172c51; stroke-width: 1.7 }
+  </style>
+  <rect width="1000" height="158" fill="white"/>
+  <text x="151" y="29" class="s right">Row index</text>
+  <text x="151" y="66" class="s right">Logical tiles</text>
+  <text x="151" y="103" class="s right">Chunks</text>
+  <text x="151" y="140" class="s right">Range workers</text>
+  <rect x="167" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="180.5" y="28.5" class="s">0</text>
+  <rect x="194" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="207.5" y="28.5" class="s">1</text>
+  <rect x="221" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="234.5" y="28.5" class="s">2</text>
+  <rect x="248" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="261.5" y="28.5" class="s">3</text>
+  <rect x="275" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="288.5" y="28.5" class="s">4</text>
+  <rect x="302" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="315.5" y="28.5" class="s">5</text>
+  <rect x="329" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="342.5" y="28.5" class="s">6</text>
+  <rect x="356" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="369.5" y="28.5" class="s">7</text>
+  <rect x="383" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="396.5" y="28.5" class="s">8</text>
+  <rect x="410" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="423.5" y="28.5" class="s">9</text>
+  <rect x="437" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="450.5" y="28.5" class="s">10</text>
+  <rect x="464" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="477.5" y="28.5" class="s">11</text>
+  <rect x="491" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="504.5" y="28.5" class="s">12</text>
+  <rect x="518" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="531.5" y="28.5" class="s">13</text>
+  <rect x="545" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="558.5" y="28.5" class="s">14</text>
+  <rect x="572" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="585.5" y="28.5" class="s">15</text>
+  <rect x="599" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="612.5" y="28.5" class="s">16</text>
+  <rect x="626" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="639.5" y="28.5" class="s">17</text>
+  <rect x="653" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="666.5" y="28.5" class="s">18</text>
+  <rect x="680" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="693.5" y="28.5" class="s">19</text>
+  <rect x="707" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="720.5" y="28.5" class="s">20</text>
+  <rect x="734" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="747.5" y="28.5" class="s">21</text>
+  <rect x="761" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="774.5" y="28.5" class="s">22</text>
+  <rect x="788" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="801.5" y="28.5" class="s">23</text>
+  <rect x="815" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="828.5" y="28.5" class="s">24</text>
+  <rect x="842" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="855.5" y="28.5" class="s">25</text>
+  <rect x="869" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="882.5" y="28.5" class="s">26</text>
+  <rect x="896" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="909.5" y="28.5" class="s">27</text>
+  <rect x="923" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="936.5" y="28.5" class="s">28</text>
+  <rect x="950" y="6" width="27" height="32" fill="#fff" class="box"/>
+  <text x="963.5" y="28.5" class="s">29</text>
+  <rect x="167" y="43" width="108" height="32" fill="#edf0f4" class="box"/>
+  <text x="221" y="65.5" class="s">4 rows</text>
+  <rect x="275" y="43" width="108" height="32" fill="#fff" class="box"/>
+  <text x="329" y="65.5" class="s">4 rows</text>
+  <rect x="383" y="43" width="108" height="32" fill="#edf0f4" class="box"/>
+  <text x="437" y="65.5" class="s">4 rows</text>
+  <rect x="491" y="43" width="108" height="32" fill="#fff" class="box"/>
+  <text x="545" y="65.5" class="s">4 rows</text>
+  <rect x="599" y="43" width="108" height="32" fill="#edf0f4" class="box"/>
+  <text x="653" y="65.5" class="s">4 rows</text>
+  <rect x="707" y="43" width="108" height="32" fill="#fff" class="box"/>
+  <text x="761" y="65.5" class="s">4 rows</text>
+  <rect x="815" y="43" width="108" height="32" fill="#edf0f4" class="box"/>
+  <text x="869" y="65.5" class="s">4 rows</text>
+  <rect x="923" y="43" width="54" height="32" fill="#fff" class="box"/>
+  <text x="950" y="65.5" class="note">2</text>
+  <rect x="167" y="80" width="216" height="32" fill="#dae6f8" class="box"/>
+  <text x="275" y="102.5" class="s">C0 · 8 rows</text>
+  <rect x="383" y="80" width="216" height="32" fill="#eff4fe" class="box"/>
+  <text x="491" y="102.5" class="s">C1 · 8 rows</text>
+  <rect x="599" y="80" width="216" height="32" fill="#dae6f8" class="box"/>
+  <text x="707" y="102.5" class="s">C2 · 8 rows</text>
+  <rect x="815" y="80" width="162" height="32" fill="#eff4fe" class="box"/>
+  <text x="896" y="102.5" class="s">C3 · 6 rows</text>
+  <rect x="167" y="117" width="432" height="32" fill="#dae6f8" class="box"/>
+  <text x="383" y="139.5" class="b">Worker 0 · C0 + C1</text>
+  <rect x="599" y="117" width="378" height="32" fill="#eff4fe" class="box"/>
+  <text x="788" y="139.5" class="b">Worker 1 · C2 + C3</text>
+</svg>

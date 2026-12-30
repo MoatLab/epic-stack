@@ -1,0 +1,33 @@
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev libjson-c-dev liburing-dev
+      - run: make -C runtime -j2 all nvme
+      - name: Check shared library dependencies and symbols
+        shell: python
+        run: |
+          from ctypes import CDLL
+
+          for name in ("rt", "record", "device", "nvme"):
+              CDLL(f"build/compiler/runtime/libepic_{name}.so")
+
+  compiler:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ghcr.io/moatlab/epic-toolchain:23.1.7
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./compiler/build.sh -j2 EpicPythonModules epic-opt

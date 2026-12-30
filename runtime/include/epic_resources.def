@@ -1,0 +1,24 @@
+// Copyright Epic authors. All Rights Reserved.
+// SPDX-License-Identifier: MIT
+
+#ifdef EPIC_RESOURCE
+EPIC_RESOURCE(DIES, dies)
+EPIC_RESOURCE(BUS, bus)
+EPIC_RESOURCE(HOST_LINK, host_link)
+EPIC_RESOURCE(SLM_PORT, slm_port)
+EPIC_RESOURCE(FTL_QUEUE, ftl_queue)
+EPIC_RESOURCE(CORE, core)
+EPIC_RESOURCE(LOCAL_MEMORY, local_memory)
+EPIC_RESOURCE(TRANSFER_ENGINE, transfer_engine)
+#undef EPIC_RESOURCE
+#endif
+
+#ifdef EPIC_RESOURCE_FIELD
+EPIC_RESOURCE_FIELD(int32_t, rows)
+EPIC_RESOURCE_FIELD(int32_t, servers)
+EPIC_RESOURCE_FIELD(int32_t, queue)
+EPIC_RESOURCE_FIELD(double, rate)
+EPIC_RESOURCE_FIELD(double, fixed)
+EPIC_RESOURCE_FIELD(epic_bytes_t, capacity)
+#undef EPIC_RESOURCE_FIELD
+#endif
